@@ -21,7 +21,7 @@ function App() {
       {/* {showbtn?<button>Show only when another button is clicked</button>:""} */}
       {showbtn && <button>Show only when another button is clicked</button>}
       <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
+        <button onClick={() => setshowbtn(!showbtn)}>
           count is {count}
         </button>
         <p>
