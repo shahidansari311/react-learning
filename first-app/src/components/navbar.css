@@ -1,0 +1,7 @@
+ul{
+    display: flex;
+    background-color: bisque;
+    color: black;
+    gap: 30px;
+    list-style-type: none;
+}
