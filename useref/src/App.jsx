@@ -1,11 +1,17 @@
-import { useState } from 'react'
+import { useState,useEffect,useRef } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
 
 function App() {
   const [count, setCount] = useState(0)
+  let a=useRef(0);
 
+  useEffect(() => {
+    a.current=a.current+1;
+    console.log(`rerendering and value of a is ${a.current}`)
+  });
+  
   return (
     <>
       <div>
