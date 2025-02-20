@@ -2,8 +2,9 @@ import React from 'react'
 
 const footer = () => {
   return (
-    <div>
-      &copy;Shahid Ansari
+    <div>   
+        <br/>
+      &copy;     .Shahid Ansari
     </div>
   )
 }

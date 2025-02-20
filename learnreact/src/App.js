@@ -8,7 +8,8 @@ function App() {
   const [value, setValue] = useState(0)
 
   return (
-    <div className="App">
+    <div className="App App-header">
+
       {/* <header className="App-header">
         <img src={logo} className="App-logo" alt="logo" />
         <p>
