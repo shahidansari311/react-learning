@@ -6,6 +6,10 @@ function App() {
   useEffect(() => {
     alert("welcome")
   }, [])
+
+  useEffect(() => {
+    alert("value was changed")
+  }, [value])
   
   return (
     <>
