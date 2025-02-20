@@ -1,8 +1,12 @@
-import {useState} from "react";
+import {useEffect, useState} from "react";
 import "./App.css"
 
 function App() {
   const[value,setvalue]=useState(0)
+  useEffect(() => {
+    alert("welcome")
+  }, [])
+  
   return (
     <>
      <div>The count is {value}</div>
