@@ -1,6 +1,8 @@
 import logo from './logo.svg';
 import './App.css';
 import { useState } from "react";
+import Navbar from "./component/navbar"
+import Footer from './component/footer';
 
 function App() {
   const [value, setValue] = useState(0)
@@ -21,8 +23,11 @@ function App() {
           Learn React
         </a>
       </header> */}
+
+      <Navbar lo="Shahid"/>
       <div className="value">     {value}</div>
       <button onClick={()=>{setValue(value+1)}}>Click here</button>
+      <Footer/>
     </div>
   );
 }
