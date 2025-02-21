@@ -6,6 +6,20 @@ import './App.css'
 function App() {
   const [count, setCount] = useState(0)
   const [showbtn, setshowbtn] = useState(false)
+  const [todo, settodo] = useState([{
+    title: "hey ",
+    desc: "I am a good todo"
+  }])
+
+  const Todo = (todo) => {
+    return (
+      <>
+        <div className="todo">{todo.title}</div>
+        <div className="todo">{todo.desc}</div>
+      </>
+    )
+  }
+
 
   return (
     <>
@@ -19,6 +33,15 @@ function App() {
       </div>
       <h1>Vite + React</h1>
       {/* {showbtn?<button>Show only when another button is clicked</button>:""} */}
+      {/* <Todo title="Abcd" desc="Ansari"/> */}
+      
+        {
+          todo.map(items => (
+            <Todo title={items.title} desc={items.desc} />
+          ))
+        }
+        
+
       {showbtn && <button>Show only when another button is clicked</button>}
       <div className="card">
         <button onClick={() => setshowbtn(!showbtn)}>
