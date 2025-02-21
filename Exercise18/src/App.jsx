@@ -1,16 +1,35 @@
-import { useState,useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
-import Card from "./components/cards"
 
 function App() {
+  const [cards, setcards] = useState([])
+
+  const fetchData = async () => {
+    let a = await fetch("https://jsonplaceholder.typicode.com/posts")
+    let data = await a.json()
+    setcards(data)
+    console.log(data)
+
+  }
+
+  useEffect(() => {
+
+    fetchData()
+  })
 
   return (
     <>
-    {
-        Card.map(items => (
-            <Card userid={items.userId} id={items.id} title={items.title} body={items.body} />
-          ))
-        }
+      <div className="container">
+        {cards.map((card)=>{
+          return <div key={card.id} className="card">
+            <h1>{card.title}</h1>
+            <p>{card.body}</p>
+            <span>By: userID:{card.userId}</span>
+          </div>
+        })}
+        
+
+      </div>
     </>
   )
 }
