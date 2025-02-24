@@ -2,12 +2,17 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
+import Navbar from './components/navbar'
+import Button from './components/Button'
+import Component1 from './components/Component1'
+
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
+    <Navbar count={count}/>
       <div>
         <a href="https://vite.dev" target="_blank">
           <img src={viteLogo} className="logo" alt="Vite logo" />
