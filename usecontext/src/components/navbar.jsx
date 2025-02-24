@@ -1,7 +1,7 @@
 import React from 'react'
 import Button from './Button'
 
-const Navbar = ({count}) => {
+const Navbar = () => {
   return (
     <>
     <div>
@@ -10,7 +10,7 @@ const Navbar = ({count}) => {
         <li>About</li>
         <li>Login</li>
       </nav>
-      <Button count={count}/>
+      <Button />
     </div>
     </>
   )

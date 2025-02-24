@@ -1,9 +1,9 @@
 import React from 'react'
 
-const Component1 = ({count}) => {
+const Component1 = () => {
   return (
     <div>
-      {count}
+     
     </div>
   )
 }
