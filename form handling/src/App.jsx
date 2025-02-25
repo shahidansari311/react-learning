@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import './App.css'
 
@@ -19,8 +18,11 @@ function App() {
   }
 
   const onSubmit=async (data)=>{
-    await delay(2)
-    console.log(data)
+    // await delay(2)
+    let r= await fetch("http://localhost:3000/",{method:"POST",body:JSON.stringify(data)})
+    let res=await r.text()
+
+    console.log(data,res)
     // if(data.Username!=="Shahid"){
     //   setError("myform",{message:"Your Username is invalid."})
     // }
