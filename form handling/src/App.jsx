@@ -6,7 +6,7 @@ function App() {
   const {
     register,
     handleSubmit,
-    watch,
+    setError,
     formState: { errors ,isSubmitting},
   } = useForm();
 
@@ -21,17 +21,21 @@ function App() {
   const onSubmit=async (data)=>{
     await delay(2)
     console.log(data)
+    if(data.Username!=="Shahid"){
+      setError("myform",{message:"Your Username is invalid."})
+    }
   }
 
   return (
     <>
-    {isSubmitting && <div>Loading.....</div> }
+    {isSubmitting && <div className='load'>Loading.....</div> }
       <div className="container">
         <form action="" onSubmit={handleSubmit(onSubmit)}>
           <input type="text" {...register("Username", {required:true , minLength:{value:3,message:"min length is 3"},maxLength:{value:8,message:"max length is 8"}} )} />
           {errors.Username && <div className='red'>{errors.Username.message}</div>}
           <input type="password" {...register("password")}/>
-          <button disabled={isSubmitting} type="submit">Submit</button>
+          {errors.myform && <div className='red'>{errors.myform.message}</div>}
+          <button disabled={isSubmitting } type="submit">Submit</button>
         </form>
       </div>
     </>
