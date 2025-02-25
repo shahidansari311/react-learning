@@ -9,17 +9,23 @@ function App() {
     formState: { errors ,isSubmitting},
   } = useForm();
 
-  const delay=(d)=>{
-    return new Promise((resolve,reject)=>{
-      setTimeout(() => {
-        resolve()
-      }, d*1000);
-    })
-  }
+  // const delay=(d)=>{
+  //   return new Promise((resolve,reject)=>{
+  //     setTimeout(() => {
+  //       resolve()
+  //     }, d*1000);
+  //   })
+  // }
 
   const onSubmit=async (data)=>{
     // await delay(2)
-    let r= await fetch("http://localhost:3000/",{method:"POST",body:JSON.stringify(data)})
+    let r = await fetch("http://localhost:3000/", {
+      method: "POST",
+      headers: {
+          "Content-Type": "application/json",
+      },
+      body: JSON.stringify(data),
+  });
     let res=await r.text()
 
     console.log(data,res)
