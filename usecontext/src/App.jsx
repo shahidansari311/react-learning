@@ -5,6 +5,7 @@ import './App.css'
 import Navbar from './components/navbar'
 import Button from './components/Button'
 import Component1 from './components/Component1'
+import { counterContext } from './Context/context'
 
 
 function App() {
@@ -12,6 +13,7 @@ function App() {
 
   return (
     <>
+    <counterContext.Provider  value={count}>
     <Navbar />
       <div>
         <a href="https://vite.dev" target="_blank">
@@ -33,6 +35,8 @@ function App() {
       <p className="read-the-docs">
         Click on the Vite and React logos to learn more
       </p>
+      </counterContext.Provider>
+
     </>
   )
 }
