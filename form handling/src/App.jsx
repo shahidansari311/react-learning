@@ -21,9 +21,9 @@ function App() {
   const onSubmit=async (data)=>{
     await delay(2)
     console.log(data)
-    if(data.Username!=="Shahid"){
-      setError("myform",{message:"Your Username is invalid."})
-    }
+    // if(data.Username!=="Shahid"){
+    //   setError("myform",{message:"Your Username is invalid."})
+    // }
   }
 
   return (
