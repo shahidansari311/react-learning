@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState , useCallback} from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
@@ -9,13 +9,17 @@ function App() {
   const [adjective, setAdjective] = useState("good")
 
 
-  const getadjective=()=>{
-    return "another"
-  }
+  const getadjective=useCallback(
+    () => {
+      return "Another"+count
+    },
+    [count],
+  )
+  
 
   return (
     <>
-    <Navbar adjective={"good"} />
+    <Navbar adjective={"good"} getadjective={getadjective}/>
       <div>
         <a href="https://vite.dev" target="_blank">
           <img src={viteLogo} className="logo" alt="Vite logo" />
