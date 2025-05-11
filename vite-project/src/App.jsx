@@ -15,10 +15,19 @@ const reactelement=React.createElement(
   'click me to visit google'
 )
 
+
 function App() {
+const username="Shahid";
 
   return (
-  reactelement  
+  // reactelement  
+  // <App/>
+
+  <>
+  <h1>
+    Hello my name is {username}
+    </h1>
+    </>
   )
 }
 
