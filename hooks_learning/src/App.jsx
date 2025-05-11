@@ -1,6 +1,4 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
 import './App.css'
 
 function App() {
@@ -8,11 +6,11 @@ function App() {
 
   return (
     <>
-    {count}
+    Value of Count is : {count}
     <br />
-    <div className="cont gap-2">
-    <button onClick={()=>setCount(count+1)}> Click here </button>
-    <button onClick={()=>setCount(count-1)}> Click here </button>
+    <div className="cont  ">
+    <button onClick={()=>setCount(count+1)}> Increase </button>
+    <button onClick={()=>setCount(count-1)} disabled={count==0}> Decrease </button>
     </div>
     </>
   )
