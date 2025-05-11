@@ -9,7 +9,7 @@ function App() {
         className="w-full h-screen duration-200"
         style={{ backgroundColor: color }}
       >
-        <div className="fixed flex flex-wrap justify-center bottom-12 inset-x-0 px-2 text-2xl gap-3  rounded-xl px-3 py-2">
+        <div className="fixed flex flex-wrap justify-center bottom-12 inset-x-0 text-2xl gap-3  rounded-xl px-3 py-2">
           <button  onClick={()=>setcolor("red")} className="bg-red-500 hover:bg-red-600 text-black font-bold py-2 px-5 rounded-full shadow-md transition duration-300 ease-in-out 
           border-4 border-white ">
             Red
