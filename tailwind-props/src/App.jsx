@@ -9,8 +9,9 @@ function App() {
 
   return (
     <>
-  <h1 className=' text-yellow-700 text-4xl  bg-green-400 rounded'>Tailwind </h1>
+  <h1 className=' text-yellow-700 text-4xl  bg-green-400 rounded mb-5'>Tailwind </h1>
     <Card image="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLCX4nr9nIBSm8W2w-TWgtn0bY9yFjJprbMQ&s" title="shahid" desc="This is a sample card prop in react"/>
+    <Card/>
   </>
   )
 }
