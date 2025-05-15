@@ -8,7 +8,7 @@ export const  TodoContext = createContext({
     }
     ],
     addTodo:(todo)=>{},
-    updateTod:(id,todo)=>{},
+    updateTodo:(id,todo)=>{},
     deleteTodo:(id)=>{},
     togglecomplete:(id)=>{}
 })

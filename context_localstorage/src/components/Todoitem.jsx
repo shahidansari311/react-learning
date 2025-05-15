@@ -1,5 +1,20 @@
+import { usetodo } from "../contexts";
+import { useState } from "react";
+
 function TodoItem({ todo }) {
-    
+    const {updateTodo,togglecomplete,deleteTodo}=usetodo()
+
+    const [isTodoEditable, setIsTodoEditable] = useState(false)
+    const [todomessage, setTodomessage] = useState(todo.todo)
+
+    const editTodo=(id)=>{
+        updateTodo(todo.id,{...todo,todo:todomessage})
+        setIsTodoEditable(false)
+    }
+    const togglecompleted= () => {
+        togglecomplete(todo.id)
+    }
+
 
     return (
         <div
@@ -11,15 +26,15 @@ function TodoItem({ todo }) {
                 type="checkbox"
                 className="cursor-pointer"
                 checked={todo.completed}
-                onChange={toggleCompleted}
+                onChange={togglecompleted}
             />
             <input
                 type="text"
                 className={`border outline-none w-full bg-transparent rounded-lg ${
                     isTodoEditable ? "border-black/10 px-2" : "border-transparent"
                 } ${todo.completed ? "line-through" : ""}`}
-                value={todoMsg}
-                onChange={(e) => setTodoMsg(e.target.value)}
+                value={todomessage}
+                onChange={(e) => setTodomessage(e.target.value)}
                 readOnly={!isTodoEditable}
             />
             {/* Edit, Save Button */}
