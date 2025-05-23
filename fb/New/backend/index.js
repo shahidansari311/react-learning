@@ -36,7 +36,7 @@ app.get('/api/products',(req,res)=>{
       }
     ]
 
-    //https:localhost:3000/api/products?search=metal
+    //https:localhost:3000/api/products?search=${anything}
 
     if(req.query.search){
         const filpro=products.filter(product=> product.name.includes(req.query.search));
