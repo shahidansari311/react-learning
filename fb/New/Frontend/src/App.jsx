@@ -3,56 +3,53 @@ import "./App.css";
 import axios from "axios";
 
 function App() {
-  
   // const [products,error,loading] =CustomReactQuery('/api/products');
 
   const [products, setproducts] = useState([]);
   const [error, seterror] = useState(false);
-  const [loading, setLoading] = useState(false)
-  const [search,  setsearch] = useState('')
+  const [loading, setLoading] = useState(false);
+  const [search, setsearch] = useState("");
 
   // const urlPath='/api/products';
 
   useEffect(() => {
-    const controller= new AbortController()
-    ;const timeoutId=setTimeout(() => {
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => {
       (async () => {
         try {
-          setLoading(true)
+          setLoading(true);
           seterror(false);
-          const response = await axios.get('/api/products?search='+search,{
-            signal:controller.signal
+          const response = await axios.get("/api/products?search=" + search, {
+            signal: controller.signal,
           });
           setproducts(response.data);
           console.log(response.data);
-          setLoading(false)
+          setLoading(false);
         } catch (error) {
-          if(axios.isCancel(error)){
-            console.log('request cancelled',error.message);
-            return
+          if (axios.isCancel(error)) {
+            console.log("request cancelled", error.message);
+            return;
           }
           seterror(true);
-          setLoading(false)
+          setLoading(false);
         }
       })();
-    },1000);
+    }, 1000);
 
     //cleanup code
-    return ()=>{
+    return () => {
       clearTimeout(timeoutId);
-      controller.abort()
-    }
+      controller.abort();
+    };
   }, [search]);
-
 
   if (error) {
     return <h1>Something Went Wrong</h1>;
   }
 
-  if(loading){
-    return <h1>Loading......</h1>
+  if (loading) {
+    return <h1>Loading......</h1>;
   }
-
 
   return (
     <>
@@ -61,13 +58,13 @@ function App() {
        */}
       <h1>API in react</h1>
 
-      <input 
-      type="text" 
-      value={search} onChange={(e)=>setsearch(e.target.value)} 
-      placeholder="Search"
+      <input
+        type="text"
+        value={search}
+        onChange={(e) => setsearch(e.target.value)}
+        placeholder="Search"
       />
       <h2>Number of products are : {products.length}</h2>
-
 
       <hr />
       {products.map((p) => {
@@ -88,10 +85,6 @@ function App() {
 }
 
 export default App;
-
-
-
-
 
 // const CustomReactQuery=(urlPath)=>{
 //   const [products, setproducts] = useState([]);
