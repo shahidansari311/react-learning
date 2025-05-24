@@ -11,7 +11,7 @@ function App() {
     localStorage.setItem("todos", JSON.stringify(todo));
   }, [todo]);
 
-
+  //Function to add todo
   const addTodo = (e) => {
     e.preventDefault();
     if (input.trim() === "") return;
@@ -20,6 +20,7 @@ function App() {
     console.log(todo);
   };
 
+  //To handle checkbox
   const handlecheckbox = (index) => {
     const updatetodo = todo.map((item, i) =>
       i === index ? { ...item, checked: !item.checked } : item
@@ -27,16 +28,19 @@ function App() {
     setTodo(updatetodo);
   };
 
-  const copybtn =(todo)=>{
-    navigator.clipboard.writeText(todo.text)
-    .then(()=>alert("Copy to clipboard!"))
-    .catch((error)=>console.log(error.message))
-  }
+  //Copy button
+  const copybtn = (todo) => {
+    navigator.clipboard
+      .writeText(todo.text)
+      .then(() => alert("Copy to clipboard!"))
+      .catch((error) => console.log(error.message));
+  };
 
-  const deletebtn=(index)=>{
-      const updatedTodos = todo.filter((_, i) => i !== index);
-      setTodo(updatedTodos);
-  }
+  //Delete button function
+  const deletebtn = (index) => {
+    const updatedTodos = todo.filter((_, i) => i !== index);
+    setTodo(updatedTodos);
+  };
 
   return (
     <div className="flex flex-col h-full items-center ">
@@ -62,26 +66,36 @@ function App() {
         <ul>
           {todo.map((todos, index) => (
             <li key={index} className="flex items-center justify-between mb-2">
-            <div className="flex items-center">         
-              <input
-                type="checkbox"
-                checked={todos.checked}
-                onChange={() => handlecheckbox(index)}
-              />
-              <span
-                style={{
-                  textDecoration: todos.checked ? "line-through" : "none",
-                  marginLeft: "8px",
-                }}
-              >
-                {" "}
-                {todos.text}
-              </span>
+              <div className="flex items-center">
+                <input
+                  type="checkbox"
+                  checked={todos.checked}
+                  onChange={() => handlecheckbox(index)}
+                />
+                <span
+                  style={{
+                    textDecoration: todos.checked ? "line-through" : "none",
+                    marginLeft: "8px",
+                  }}
+                >
+                  {" "}
+                  {todos.text}
+                </span>
               </div>
-                <div className="flex justify-end">
-              <button onClick={()=>copybtn(todos)} className="border-1 pl-3 pr-3 pt-2 pb-2 ml-3 mt-2 rounded-3xl bg-amber-300 hover:border-2 ">Copy</button>
-              <button onClick={()=>deletebtn(index)} className=" hover:border-2 border-1 p-2 ml-3 mt-2 rounded-3xl bg-amber-300 ">Delete</button>
-            </div>
+              <div className="flex justify-end">
+                <button
+                  onClick={() => copybtn(todos)}
+                  className="border-1 pl-3 pr-3 pt-2 pb-2 ml-3 mt-2 rounded-3xl bg-amber-300 hover:border-2 "
+                >
+                  Copy
+                </button>
+                <button
+                  onClick={() => deletebtn(index)}
+                  className=" hover:border-2 border-1 p-2 ml-3 mt-2 rounded-3xl bg-amber-300 "
+                >
+                  Delete
+                </button>
+              </div>
             </li>
           ))}
         </ul>
