@@ -1,1 +1,4 @@
-@import "taiwlindcss";
+@import "tailwindcss";
+*{
+    font-family:cursive;
+}
