@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import addNotification from "react-push-notification";
 
 function App() {
   const [timer, setTimer] = useState(0);
@@ -38,7 +39,14 @@ function App() {
       clearInterval(intervalref.current);
       intervalref.current = null;
       setActive(false);
-      alert("Time is Up!");
+      // alert("Time is Up!");
+      addNotification({
+                  title: 'Timer',
+                  message: 'Time is Up!',
+                  duration: 2000,
+                  theme: 'darkblue',
+                  native: true 
+              });
     }
     return () => clearInterval(intervalref.current);
   }, [active, pause, timer]);
