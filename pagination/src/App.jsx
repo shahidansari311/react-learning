@@ -1,10 +1,12 @@
+import Pagination from "./components/Pagination"
 
 function App() {
 
   return (
-    <>
-    <h1>Learning Pagination</h1>
-    </>
+    <div>
+    <h1 className="text-4xl font-bold place-self-center">Learning Pagination</h1>
+    <Pagination/>
+    </div>
   )
 }
 
