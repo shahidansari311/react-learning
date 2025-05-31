@@ -1,35 +1,22 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState,createContext } from "react"
+import Card1 from "./Components/Card1";
+
+const ThemeContext=createContext();
 
 function App() {
-  const [count, setCount] = useState(0)
+
+  const [theme, setTheme] = useState('light');
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    <div id="container" style={{backgroundColor:theme ==='light' ? 'beige':'black'}}
+    className="h-[200px] w-[200px] flex justify-center align-center">
+    <ThemeContext.Provider value={{theme,setTheme}}>
+      <Card1/>
+    </ThemeContext.Provider>
+
+    </div>
   )
 }
 
 export default App
+export {ThemeContext}
