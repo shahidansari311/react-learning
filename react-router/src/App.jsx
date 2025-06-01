@@ -4,6 +4,10 @@ import Home from './Components/Home'
 import About from './Components/About'
 import Dashboard from './Components/Dashboard'
 import Params from './Components/Params'
+import Navbar from './Components/Navbar'
+import Courses from './Components/Dashboard/Courses'
+import Mocktest from './Components/Dashboard/Mocktest'
+import Reports from './Components/Dashboard/Mocktest'
 
 function App() {
 
@@ -11,19 +15,49 @@ function App() {
     [
       {
         path:"/",
-        element:<Home/>
+        element:
+        <div>
+          <Navbar/>
+          <Home/>
+        </div>
       },
       {
         path:"/about",
-        element:<About/>
+        element:
+        <div>
+          <Navbar/>
+          <About/>
+        </div>
       },
       {
         path:"/dashboard",
-        element:<Dashboard/>
+        element:
+        <div>
+          <Navbar/>
+          <Dashboard/>
+        </div>,
+        children:[
+          {
+            path:'courses',
+            element:<Courses/>
+          },
+          {
+            path:'mocktest',
+            element:<Mocktest/>
+          },
+          {
+            path:'reports',
+            element:<Reports/>
+          }
+        ]
       },
       {
         path:"/student/:id",
-        element:<Params/>
+        element:
+        <div>
+          <Navbar/>
+          <Params/>
+        </div>
       }
     ]
   )
