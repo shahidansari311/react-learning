@@ -25,27 +25,29 @@ function App() {
         <label>First Name : </label>
         <input 
         type="text" 
-        {...register('firstname',{required:true})}
-        
+        {...register('firstname',{required:true,minLength:{value:3,message:"Should be atleast 3 letters"}})}
         />
+        {errors.firstname && <p className='text-red-500'>{errors.firstname.message}</p>}
       </div>
       <br />
       <div>
         <label>Middle Name : </label>
         <input 
         type="text" 
-        {...register('middlename',{required:true})}
+        {...register('middlename',{required:true,minLength:{value:3,message:"Should be atleast 3 letters"}})}
         
         />
+        {errors.middlename && <p className='text-red-500'>{errors.middlename.message}</p>}
       </div>
       <br />
       <div>
         <label>Last Name : </label>
         <input 
         type="text" 
-        {...register('lastname',{required:true})}
+        {...register('lastname',{required:true,minLength:{value:3,message:"Should be atleast 3 letters"}})}
         
         />
+        {errors.lastname && <p className='text-red-500'>{errors.lastname.message}</p>}
       </div>
       <br />
       <input 
