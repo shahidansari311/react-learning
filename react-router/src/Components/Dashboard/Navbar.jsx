@@ -6,13 +6,13 @@ const Navbar = () => {
     <div>
       <ul className='flex gap-2 bg-gray-500 justify-around'>
         <li>
-            <NavLink to='/dashboard/courses'>Courses</NavLink>
+            <NavLink className={({ isActive }) => isActive ? 'text-red-500' : ''} to='/dashboard/courses'>Courses</NavLink>
         </li>
         <li>
-            <NavLink to='/dashboard/mocktests'>Mock Test</NavLink>
+            <NavLink className={({ isActive }) => isActive ? 'text-red-500' : ''} to='/dashboard/mocktest'>Mock Test</NavLink>
         </li>
         <li>
-            <NavLink to='/dashboard/reports'>Reports</NavLink>
+            <NavLink className={({ isActive }) => isActive ? 'text-red-500' : ''} to='/dashboard/reports'>Reports</NavLink>
         </li>
         {/* <li>
             <Link to='/'></Link>

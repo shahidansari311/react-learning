@@ -1,5 +1,5 @@
 import './App.css'
-import { Routes,BrowserRouter, createBrowserRouter, RouterProvider } from "react-router-dom"
+import { createBrowserRouter, RouterProvider } from "react-router-dom"
 import Home from './Components/Home'
 import About from './Components/About'
 import Dashboard from './Components/Dashboard'
@@ -52,7 +52,7 @@ function App() {
         ]
       },
       {
-        path:"/student/:id",
+        path:"/students/:id",
         element:
         <div>
           <Navbar/>
